@@ -1,4 +1,4 @@
-﻿const STORAGE_KEY = "personal-advent-calendar-v7";
+﻿const STORAGE_KEY = "personal-advent-calendar-v8";
 const CALENDAR_SEED = 1225;
 const PREVIEW_MODE = new URLSearchParams(window.location.search).has("preview");
 const LOCKED_DAYS = {
@@ -11,21 +11,25 @@ const LOCKED_DAYS = {
 const categories = {
   snacks: {
     label: "Snack",
-    front: "#BC2C1A",
-    back: "#E0E2DB",
-    ribbon: "#BC2C1A",
+    front: "#6F2938",
+    back: "#EADCC9",
+    ribbon: "#6F2938",
+    text: "#F2E4D1",
+    line: "rgba(242, 228, 209, 0.56)",
     gifts: [
       { title: "Favorite snack", message: "A défaut de t'offrir des radis, je me suis souvenue du next best thing for you", action: "Milkaaaaaaa (hope I got the right one)" },
       { title: "Sweet treat", message: "Même si ce ne sont pas mes préférés, si tu les aimes, j'aime aussi", action: "A consommer sans modération" },
       { title: "Salty break", message: "Salty snack for a film", action: "A mettre dans le sceau Spiderman (non-négociable)" },
-      { title: "Bakery stop", message: "Your favorite pastry or baked treat treat", action: "Cinnamon roll?", url:"https://www.google.com/maps?rlz=1C1GCEA_enFR1135FR1135&udm&fvr=1&pvq=Cg0vZy8xMWtxNG0zYmI3IhMKDWdsYXplZCBjYXJmw6kQAhgDiQFhVXw_Hu3HNA&lqi=Cg1nbGF6ZWQgY2FyZsOpSMfSxsnYsYCACFoZEAAQARgAIg1nbGF6ZWQgY2FyZsOpMgJmcpIBC2NvZmZlZV9zaG9w&vet=10CAAQoqAOahcKEwjwg57dsqWYAxUAAAAAHQAAAAAQDw..i&cs=0&um=1&ie=UTF-8&fb=1&gl=fr&sa=X&ftid=0x47e6716547d2e89f:0x34c7ed1e3f7c5561" }
+      { title: "Bakery stop", message: "Your favorite baked treat", action: "Enjoy :))"}  ,
     ]
   },
   photos: {
     label: "Photo",
-    front: "#52796F",
-    back: "#CAD2C5",
-    ribbon: "#52796F",
+    front: "#244735",
+    back: "#EADCC9",
+    ribbon: "#244735",
+    text: "#F2E4D1",
+    line: "rgba(242, 228, 209, 0.56)",
     gifts: [
       { title: "A photo of us", message: "Genuinely how hard you make me smile", action: "POV on joue à la barbichette", image: "assets/photos/smiles.jpeg", imageAlt: "A smiling photo of us" },
       { title: "A memory with you", message: "Tu prends tellement bien soin de moi et mon anniversaire était spécial grâce à toi", action: "(en plus on est trop fraiches....)", image: "assets/photos/bday.jpeg", imageAlt: "Birthday memory together"},
@@ -35,9 +39,11 @@ const categories = {
   },
   words: {
     label: "Note",
-    front: "#0E6E0C",
-    back: "#CAD2C5",
-    ribbon: "#0E6E0C",
+    front: "#516F7F",
+    back: "#EADCC9",
+    ribbon: "#516F7F",
+    text: "#F2E4D1",
+    line: "rgba(242, 228, 209, 0.56)",
     gifts: [
       { title: "something I admire", message: "I adore your artistic and compassionate vision for the world", 
                             action: "<3" },
@@ -51,21 +57,25 @@ const categories = {
   },
   objects: {
     label: "Gift",
-    front: "#382633",
-    back: "#E0E2DB",
-    ribbon: "#382633",
+    front: "#667256",
+    back: "#EADCC9",
+    ribbon: "#667256",
+    text: "#F2E4D1",
+    line: "rgba(242, 228, 209, 0.56)",
     gifts: [
       { title: "Significant object", message: "This was long overdue...", action: "Fortress of Sanctuary keys :)" },
-      { title: "Cool and fun object", message: "Ecouteurs de sport", action: "so you listen to Dilliwali girlfriend" },
+      { title: "Cool and fun object", message: "For you to listen to Dilliwali girlfriend, Chamak Challo, etc...", action: "Ecouteurs de sport !" },
       { title: "Cozy object", message: "Something warm for the winter to come", action: "Hand heaters" },
       { title: "Memento object", message: "What a super cool keychain... huh???", action: "to keep very close by - might come in handy SOON" }
     ]
   },
   songs: {
     label: "Song",
-    front: "#84A98C",
-    back: "#CAD2C5",
-    ribbon: "#84A98C",
+    front: "#F2E4D1",
+    back: "#EADCC9",
+    ribbon: "#244735",
+    text: "#244735",
+    line: "rgba(36, 71, 53, 0.42)",
     gifts: [
       { title: "song for you",  message: "Pretty self-explanatory", url: "https://open.spotify.com/track/6lfxq3CG4xtTiEg7opyCyx?si=507e2cbed3bd4e66" },
       { title: "song for us", message: "A song connected to a shared memory", action: "j'adore prendre le TGV et partir en aventures avec toi...", url: "https://open.spotify.com/track/5zCnGtCl5Ac5zlFHXaZmhy?si=fc262894dab44ae1" },
@@ -75,9 +85,11 @@ const categories = {
   },
   dates: {
     label: "Date",
-    front: "#2F3E46",
-    back: "#E0E2DB",
-    ribbon: "#2F3E46",
+    front: "#AB825C",
+    back: "#EADCC9",
+    ribbon: "#AB825C",
+    text: "#F2E4D1",
+    line: "rgba(242, 228, 209, 0.56)",
     gifts: [
       { title: "Cine-concert", message: "Ciné-concert Dragons :)", action: "20h30 au Palais des Congrès" },
       { title: "Six months", message: "6 (six!!!!!!!) months together.", action: "Please find your letter in your bedside table" },
@@ -98,7 +110,7 @@ if (PREVIEW_MODE && !shuffleButton) {
   shuffleButton.type = "button";
   shuffleButton.title = "Shuffle preview";
   shuffleButton.setAttribute("aria-label", "Shuffle preview");
-  shuffleButton.innerHTML = `<span aria-hidden="true">↻</span>`;
+  shuffleButton.innerHTML = `<span aria-hidden="true">&#x21bb;</span>`;
   document.querySelector(".topbar")?.appendChild(shuffleButton);
 }
 const confetti = document.querySelector("#confetti");
@@ -164,6 +176,14 @@ function enforceGiftOrder(assignmentsByDay, earlierGift, laterGift) {
   [assignmentsByDay[earlierDay], assignmentsByDay[laterDay]] = [assignmentsByDay[laterDay], assignmentsByDay[earlierDay]];
 }
 
+function swapAssignedDays(assignmentsByDay, firstDay, secondDay) {
+  [assignmentsByDay[firstDay], assignmentsByDay[secondDay]] = [assignmentsByDay[secondDay], assignmentsByDay[firstDay]];
+}
+
+function spacePhotoAndNoteDays(assignmentsByDay) {
+  swapAssignedDays(assignmentsByDay, 10, 16);
+  swapAssignedDays(assignmentsByDay, 22, 23);
+}
 function createCalendarState() {
   const assignmentsByDay = {};
   Object.entries(LOCKED_DAYS).forEach(([day, gift]) => {
@@ -177,16 +197,17 @@ function createCalendarState() {
   });
 
   enforceGiftOrder(assignmentsByDay, { key: "objects", giftIndex: 3 }, { key: "objects", giftIndex: 0 });
+  spacePhotoAndNoteDays(assignmentsByDay);
 
   return {
-    version: 7,
+    version: 8,
     assignmentsByDay,
     positions: shuffle(days(), CALENDAR_SEED + 2)
   };
 }
 
 function isValidState(value) {
-  if (!value || value.version !== 7 || !Array.isArray(value.positions)) return false;
+  if (!value || value.version !== 8 || !Array.isArray(value.positions)) return false;
   if (value.positions.length !== 24 || new Set(value.positions).size !== 24) return false;
   return days().every((day) => value.assignmentsByDay && value.assignmentsByDay[day]);
 }
@@ -220,6 +241,8 @@ function renderCalendar() {
     door.disabled = isLocked;
     door.style.setProperty("--door-color", category.front);
     door.style.setProperty("--back-color", category.back);
+    door.style.setProperty("--door-text-color", category.text || "#F2E4D1");
+    door.style.setProperty("--door-line-color", category.line || "rgba(242, 228, 209, 0.56)");
     door.setAttribute("aria-label", isLocked ? `December ${day} is still locked` : `Open December ${day}`);
     door.innerHTML = `<span class="door-inner"><span class="door-front"><span class="door-number">${day}</span><span class="lock-mark" aria-hidden="true">locked</span></span><span class="door-back"><span class="gift-mini"><strong>${category.label}</strong><span>${gift.title}</span></span></span></span>`;
     if (!isLocked) {
@@ -339,7 +362,7 @@ function burstConfetti(seedColor) {
     x: window.innerWidth / 2 + (Math.random() - 0.5) * 120,
     y: window.innerHeight * 0.2 + Math.random() * 60,
     size: 4 + Math.random() * 6,
-    color: [seedColor, "#BC2C1A", "#52796F", "#E0E2DB"][Math.floor(Math.random() * 4)],
+    color: [seedColor, "#6F2938", "#244735", "#516F7F", "#F2E4D1", "#667256", "#AB825C"][Math.floor(Math.random() * 7)],
     velocityX: (Math.random() - 0.5) * 5,
     velocityY: -5 - Math.random() * 4,
     rotation: Math.random() * Math.PI,
@@ -381,25 +404,10 @@ if (shuffleButton) {
     calendarState = createCalendarState();
     saveCalendarState();
     renderCalendar();
-    burstConfetti("#BC2C1A");
+    burstConfetti("#6F2938");
   });
 }
 
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 renderCalendar();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
